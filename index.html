@@ -377,11 +377,13 @@ footer .copy{color:#5f504a;margin-top:14px}
   .rot{height:42px;margin-bottom:6px}
   .rot span{font-size:13.5px;padding:6px 12px}
   .type{font-size:26px;min-height:2.6em;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-  .lead2{display:block;margin-top:0}
-  .two{gap:6px;margin:8px -8px 0}
+  /* 첫 화면 = 하단 고정폼(107px) 바로 위까지: 사진이 남는 높이를 채움 */
+  .lead2{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0;margin-top:0;min-height:calc(100svh - 251px - env(safe-area-inset-bottom))}
+  .two{gap:6px;margin:8px -8px 0;flex:1 1 auto;min-height:112px;max-height:340px}
+  .two img{aspect-ratio:auto;height:100%;position:absolute;inset:0}
   .two figure{border-radius:10px}
   .two figcaption{padding:26px 6px 8px;font-size:14.5px}
-  .rot{margin-top:34px}
+  .rot{margin-top:26px}
   .kwrap{grid-template-columns:1fr 1fr;grid-template-areas:"bf af" "k k";gap:14px 16px;margin-top:16px}
   .kp.bf{grid-area:bf}
   .kp.af{grid-area:af}
@@ -415,7 +417,7 @@ footer .copy{color:#5f504a;margin-top:14px}
   .bc .who{padding:8px 0 11px;font-size:12px}
   .swipe{display:block}
   .ba-note{font-size:11px}
-  .dealbar{flex-direction:column;align-items:stretch;gap:12px;margin-top:12px;padding:0;border:0;background:none;text-align:center}
+  .dealbar{flex-direction:column;align-items:stretch;gap:12px;margin:12px 0 18px;padding:0;border:0;background:none;text-align:center}
   .deal .dl{display:none}
   .deal .pr{justify-content:center;gap:10px}
   .was{flex:0 0 auto}
@@ -481,7 +483,9 @@ footer .copy{color:#5f504a;margin-top:14px}
   .qbar select{padding-right:22px;background-position:right 7px center}
   .qbar .qag{font-size:12.5px}
   .qbar .go{height:40px;font-size:15px}
-  @media(max-width:360px){.deal .off{display:none}}
+  @media(max-width:385px){.deal .pr{gap:7px}.deal b{font-size:40px}.was s{font-size:18px}}
+  @media(max-width:340px){.deal .off{display:none}}
+  @media(max-height:600px){.dealbar .btn{padding:13px}.deal p.inc{display:none}.deal .off em{display:none}.dealbar{margin:10px 0 12px}}
   .qerr{white-space:normal;width:calc(100% - 20px);text-align:center}
 }
 </style>
