@@ -283,7 +283,7 @@ a{color:inherit}
 .adr{display:flex;justify-content:space-between;align-items:center;gap:6px 10px;flex-wrap:wrap;margin:10px 0 0;font-size:14px;color:var(--sub)}
 .adr[hidden]{display:none}
 .adr a{margin-left:10px}
-.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .days button,.tms button{border:1.5px solid #d9cdc1;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;letter-spacing:-.03em;cursor:pointer;padding:0}
 .days button{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;line-height:1.25;color:var(--sub)}
 .days button b{font-size:18px;color:var(--ink)}
@@ -730,7 +730,7 @@ footer .copy{color:#5f504a;margin-top:14px}
      <select id="fBr" hidden><option value=""></option><option>목동점</option><option>마곡발산점</option><option>청담점</option><option>잠실점</option><option>문래점</option></select>
      <p class="adr" id="map" hidden><span id="mapA"></span><span><a id="mapNv" target="_blank" rel="noopener">네이버 지도</a><a id="mapKk" target="_blank" rel="noopener">카카오맵</a></span></p>
     </div>
-    <div class="fld full" id="fDateW"><span class="lb" id="fDateL">언제 오시겠어요? <i>*</i></span>
+    <div class="fld full" id="fDateW"><span class="lb" id="fDateL">언제 오시겠어요? <i>*</i> <small>일요일 휴무</small></span>
      <div class="days" id="days" role="group" aria-labelledby="fDateL"></div>
      <select id="fDate" hidden></select>
     </div>
@@ -1096,14 +1096,17 @@ function toThanks(branch, when, type){
   var p2 = function(n){ return ("0"+n).slice(-2); };
   var today = new Date(), dates = [];
   dt.innerHTML = '<option value="">날짜 선택</option>';
+  // 오늘부터 7일 중 일요일(휴무)은 제외
   for(var i=0;i<7;i++){
-    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i); dates.push(d);
-    var label = (d.getMonth()+1)+"월 "+d.getDate()+"일 ("+W[d.getDay()]+")"+(i===0?" 오늘":i===1?" 내일":"");
-    dt.insertAdjacentHTML("beforeend", '<option value="'+i+'">'+label+'</option>');
+    var d = new Date(today.getFullYear(), today.getMonth(), today.getDate()+i);
+    if(d.getDay() === 0) continue;
+    d.off = i;
+    dt.insertAdjacentHTML("beforeend", '<option value="'+dates.length+'">'+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+W[d.getDay()]+")"+'</option>');
+    dates.push(d);
   }
   var G = [["오전",["10:00","11:00"]],["점심 (직장인 많이 선택)",["12:00","13:00"]],["오후",["14:00","15:00","16:00","17:00"]],["저녁",["18:00","19:00","20:00"]]];
   function fillTimes(){
-    var keep = tm.value, isToday = dt.value === "0", nowH = new Date().getHours();
+    var keep = tm.value, isToday = dt.value !== "" && dates[+dt.value].off === 0, nowH = new Date().getHours();
     tm.innerHTML = '<option value="">시간 선택</option>' + G.map(function(g){
       return '<optgroup label="'+g[0]+'">' + g[1].map(function(t){
         var off = isToday && parseInt(t,10) <= nowH;
@@ -1120,9 +1123,9 @@ function toThanks(branch, when, type){
   function mark(box, v){ [].forEach.call(box.children, function(b){ var on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
   dates.forEach(function(d, i){
     var b = document.createElement("button"); b.type = "button"; b.dataset.v = String(i);
-    b.innerHTML = (i===0?"오늘":i===1?"내일":W[d.getDay()]) + "<b>" + d.getDate() + "</b>";
+    b.innerHTML = (d.off===0?"오늘":d.off===1?"내일":W[d.getDay()]) + "<b>" + d.getDate() + "</b>";
     b.setAttribute("aria-label", (d.getMonth()+1)+"월 "+d.getDate()+"일 "+W[d.getDay()]+"요일");
-    b.disabled = i === 0 && new Date().getHours() >= 20;
+    b.disabled = d.off === 0 && new Date().getHours() >= 20;
     b.onclick = function(){ pick(dt, b.dataset.v); };
     days.appendChild(b);
   });
