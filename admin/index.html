@@ -153,6 +153,11 @@
   .ctab td{font-feature-settings:"tnum"}
   .ctab td:first-child,.ctab td:nth-child(2){max-width:220px;overflow:hidden;text-overflow:ellipsis}
   .ctab td.c{font-weight:800;color:var(--wine)}
+  .hb.out .tr i{background:#c98a5a}
+  .why{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--g1);line-height:1.75}
+  .why b{color:var(--dark)} .why .top1{color:var(--wine);font-weight:800}
+  .stab td:first-child{font-weight:700} .stab td.c{color:var(--wine)}
+  .stab .none{color:var(--g2);text-align:center;padding:30px}
   .foot-note{margin-top:14px;font-size:13px;color:var(--g2)}
   @media (max-width:900px){ .kpis{grid-template-columns:repeat(2,1fr)} .grid2{grid-template-columns:1fr} }
 
@@ -209,6 +214,7 @@
       </select>
       <select id="vCamp"><option value="">캠페인 전체</option></select>
       <select id="vDev"><option value="">기기 전체</option><option>모바일</option><option>PC</option></select>
+      <select id="vPaid"><option value="">유입 전체</option><option value="1">광고 유입만</option></select>
       <button class="btn ghost" type="button" id="vReload">새로고침</button>
       <span class="count" id="vNote"></span>
     </div>
@@ -233,6 +239,43 @@
         <div class="hbars" id="dwellBars"></div>
       </section>
     </div>
+
+    <section class="card">
+      <h3>어느 구간에서 나갔나요</h3>
+      <p class="hint" id="secHint">마지막으로 보고 있던 구간 기준. 신청한 방문은 뺐어요.</p>
+      <div class="tscroll">
+        <table class="ctab stab">
+          <thead><tr><th>구간</th><th>본 방문</th><th>본 비율</th><th>본 사람 중간 체류</th><th>여기서 나감</th><th>나간 비율</th></tr></thead>
+          <tbody id="secRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grid2">
+      <section class="card">
+        <h3>예약 신청서, 어디서 멈췄나요</h3>
+        <p class="hint">폼을 본 방문 중 각 칸을 채운 비율 (입력 내용은 저장하지 않아요)</p>
+        <div class="hbars" id="formBars"></div>
+        <div class="why" id="formWhy"></div>
+      </section>
+      <section class="card">
+        <h3>하단 간편신청, 어디서 멈췄나요</h3>
+        <p class="hint">간편신청 칸을 누른 방문 중 각 칸을 채운 비율</p>
+        <div class="hbars" id="quickBars"></div>
+        <div class="why" id="quickWhy"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h3>신청한 사람과 안 한 사람</h3>
+      <p class="hint">신청하려면 입력 시간이 필요해서, 신청자의 체류시간에는 폼 작성 시간이 포함돼요.</p>
+      <div class="tscroll">
+        <table class="ctab stab">
+          <thead><tr><th>구분</th><th>방문</th><th>중간 체류</th><th>폼 빼고 중간 체류</th><th>중간 스크롤</th><th>버튼으로 폼 이동</th></tr></thead>
+          <tbody id="cmpRows"></tbody>
+        </table>
+      </div>
+    </section>
 
     <section class="card">
       <h3 id="trendTitle">날짜별 유입</h3>
@@ -579,7 +622,7 @@
     drawVisits();
   }
   $('vReload').addEventListener('click', loadVisits);
-  ['vRange','vCamp','vDev'].forEach(function(id){ $(id).addEventListener('change', drawVisits); });
+  ['vRange','vCamp','vDev','vPaid'].forEach(function(id){ $(id).addEventListener('change', drawVisits); });
 
   function pct(a, b){ return b ? Math.round(a / b * 1000) / 10 : 0; }
   function dur(s){ s = Math.round(s); return s < 60 ? s + '초' : Math.floor(s / 60) + '분' + (s % 60 ? ' ' + (s % 60) + '초' : ''); }
@@ -587,9 +630,9 @@
 
   function drawVisits(){
     if (!visits) return;
-    var days = Number($('vRange').value), camp = $('vCamp').value, dev = $('vDev').value;
+    var days = Number($('vRange').value), camp = $('vCamp').value, dev = $('vDev').value, paid = $('vPaid').value;
     var from = new Date(); from.setHours(0,0,0,0); from.setDate(from.getDate() - days + 1);
-    var L = visits.filter(function(v){ return v[0] >= from.getTime() && (!camp || v[9] === camp) && (!dev || v[6] === dev); });
+    var L = visits.filter(function(v){ return v[0] >= from.getTime() && (!camp || v[9] === camp) && (!dev || v[6] === dev) && (!paid || v[8] === 'paid'); });
     var n = L.length;
     var users = new Set(L.map(function(v){ return v[1]; })).size;
     var dw = L.map(function(v){ return v[2]; });
@@ -627,6 +670,8 @@
     $('dwellBars').innerHTML = hbars(buckets.map(function(b){
       return [b[0], L.filter(function(v){ return v[2] >= b[1] && v[2] < b[2]; }).length, ''];
     }), n);
+
+    drawExit(L);
 
     // 날짜별(오늘이면 시간별) 유입
     var slots = [];
@@ -666,6 +711,53 @@
       return '<tr><td title="' + esc(o.c) + '">' + esc(o.c) + '</td><td title="' + esc(o.a) + '">' + esc(o.a) + '</td><td>' + o.n + '</td><td>' + dur(o.d / o.n) +
         '</td><td>' + Math.round(o.s / o.n) + '%</td><td>' + pct(o.f, o.n) + '%</td><td>' + o.q + '</td><td>' + o.m + '</td><td class="c">' + pct(o.q + o.m, o.n) + '%</td></tr>';
     }).join('') : '<tr><td colspan="9" style="color:var(--g2);text-align:center;padding:30px">이 기간에 방문 기록이 없어요</td></tr>';
+  }
+  // 구간·폼 이탈 (새 버전으로 기록된 방문만)
+  // 이어지는 칸: 11 나간 구간, 12 구간별 체류, 13 버튼 이동, 14 신청서 단계, 15 마지막 칸, 16 간편 단계, 17 마지막 칸, 18 막힌 이유
+  var SECS = ['첫 화면','후기 영상','운동 차트','비포애프터 1','기기 소개','비포애프터 2','가격','방문 안내','비교표','예약 폼'];
+  function drawExit(L){
+    var T = L.filter(function(v){ return v[11]; }), n = T.length;
+    var secOf = function(v){ return String(v[12] || '').split('|').map(Number); };
+    $('secHint').textContent = n ? '마지막으로 보고 있던 구간 기준. 신청한 방문은 "나감"에서 뺐어요. 집계 ' + n + '회 (새 버전으로 기록된 방문만)'
+      : '아직 새 버전으로 기록된 방문이 없어요. index.html과 시트 스크립트를 새 버전으로 올린 뒤부터 쌓여요.';
+    var out = T.filter(function(v){ return !v[5]; });
+    var worst = Math.max.apply(null, SECS.map(function(s){ return out.filter(function(v){ return v[11] === s; }).length; }).concat([1]));
+    $('secRows').innerHTML = n ? SECS.map(function(s, i){
+      var saw = T.filter(function(v){ return (secOf(v)[i] || 0) > 0 || v[11] === s; });
+      var ex = out.filter(function(v){ return v[11] === s; }).length;
+      return '<tr><td>' + s + '</td><td>' + saw.length + '</td><td>' + pct(saw.length, n) + '%</td><td>' + (saw.length ? dur(median(saw.map(function(v){ return secOf(v)[i] || 0; }))) : '-') +
+        '</td><td' + (ex === worst && ex ? ' class="c"' : '') + '>' + ex + '</td><td' + (ex === worst && ex ? ' class="c"' : '') + '>' + pct(ex, out.length) + '%</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="none">기록 대기 중</td></tr>';
+
+    var has = function(k, c){ return function(v){ return String(v[k] || '').indexOf(c) >= 0; }; };
+    var formSeen = T.filter(function(v){ return v[4] || v[14]; }), fN = formSeen.length;
+    var fSteps = [['폼을 봄', fN, '']].concat([['입력 시작','o'],['지점','b'],['날짜','d'],['시간','t'],['이름','n'],['번호','p'],['필수 동의','g'],['신청 버튼','s']].map(function(x){ return [x[0], formSeen.filter(has(14, x[1])).length, '']; }));
+    fSteps.push(['신청 완료', formSeen.filter(function(v){ return v[5] === '신청서'; }).length, 'lead']);
+    $('formBars').innerHTML = hbars(fSteps, fN);
+    var qSeen = T.filter(function(v){ return v[16]; }), qN = qSeen.length;
+    var qSteps = [['입력 시작', qN, '']].concat([['지점','b'],['이름','n'],['번호','p'],['동의','g'],['예약 버튼','s']].map(function(x){ return [x[0], qSeen.filter(has(16, x[1])).length, '']; }));
+    qSteps.push(['신청 완료', qSeen.filter(function(v){ return v[5] === '간편신청'; }).length, 'lead']);
+    $('quickBars').innerHTML = hbars(qSteps, qN);
+
+    function tally(list, k){ var g = {}; list.forEach(function(v){ if (v[k]) g[v[k]] = (g[v[k]] || 0) + 1; });
+      return Object.keys(g).sort(function(a, b){ return g[b] - g[a]; }).map(function(x, i){ return '<span' + (i === 0 ? ' class="top1"' : '') + '>' + esc(x) + ' ' + g[x] + '</span>'; }).join(' · ') || '-'; }
+    function why(list, k, total){
+      var quit = list.filter(function(v){ return !v[5]; });
+      return '시작했지만 신청 안 함 <b>' + quit.length + '회</b><br>마지막으로 만진 칸: ' + tally(quit, k) + '<br>버튼을 눌렀는데 막힌 이유: ' + tally(list, 18);
+    }
+    var began = formSeen.filter(has(14, 'o')), never = formSeen.filter(function(v){ return !v[14] && !v[16] && !v[5]; }).length;
+    var jump = formSeen.filter(function(v){ return v[13]; }), roll = formSeen.filter(function(v){ return !v[13]; });
+    var ld = function(a){ return a.filter(function(v){ return v[5]; }).length; };
+    $('formWhy').innerHTML = '폼만 보고 아무것도 안 누름 <b>' + never + '회</b> (' + pct(never, fN) + '%)<br>' + why(began, 15) +
+      '<br>폼에 온 방법: 예약 버튼 <b>' + jump.length + '</b> (신청 ' + ld(jump) + ') · 스크롤 <b>' + roll.length + '</b> (신청 ' + ld(roll) + ')';
+    $('quickWhy').innerHTML = why(qSeen, 17);
+
+    $('cmpRows').innerHTML = n ? [['신청함', T.filter(function(v){ return v[5]; })], ['안 함', out]].map(function(x){
+      var a = x[1], m = function(fn){ return a.length ? median(a.map(fn)) : null; };
+      var noForm = function(v){ return secOf(v).slice(0, 9).reduce(function(p, c){ return p + (c || 0); }, 0); };
+      return '<tr><td>' + x[0] + '</td><td>' + a.length + '</td><td>' + (a.length ? dur(m(function(v){ return v[2]; })) : '-') + '</td><td>' + (a.length ? dur(m(noForm)) : '-') + '</td><td>' +
+        (a.length ? Math.round(m(function(v){ return v[3]; })) + '%' : '-') + '</td><td>' + pct(a.filter(function(v){ return v[13]; }).length, a.length) + '%</td></tr>';
+    }).join('') : '<tr><td colspan="6" class="none">기록 대기 중</td></tr>';
   }
   function hbars(list, n){
     return list.map(function(b){
