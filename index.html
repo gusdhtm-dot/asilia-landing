@@ -286,7 +286,9 @@ a{color:inherit}
 .days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .days button,.tms button{border:1.5px solid #d9cdc1;border-radius:10px;background:#fff;color:var(--ink);font-family:inherit;letter-spacing:-.03em;cursor:pointer;padding:0}
 .days button{height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12.5px;line-height:1.25;color:var(--sub)}
-.days button b{font-size:18px;color:var(--ink)}
+.days button b{font-size:17px;color:var(--ink);letter-spacing:-.04em;white-space:nowrap}
+@media(max-width:420px){.days button b{font-size:15px}}
+@media(max-width:350px){.days button b{font-size:13.5px}}
 .tms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .tms button{height:46px;font-size:15px;font-weight:600}
 .days button.on,.tms button.on{border-color:var(--wine);background:var(--wine);color:#fff}
@@ -733,16 +735,16 @@ footer{padding-bottom:110px}
    <h3 class="fh">첫 방문 체험 신청</h3>
    <p class="fs"><s>150,000원</s> <b>30,000원</b></p>
    <div class="g2">
-    <div class="fld full" id="fBrW"><span class="lb" id="fBrL">어느 지점이 가까우세요? <i>*</i></span>
+    <div class="fld full" id="fBrW"><span class="lb" id="fBrL">3만원 체험을 받으실 지점을 선택해주세요. <i>*</i></span>
      <div class="brs" id="brs" role="group" aria-labelledby="fBrL"><button type="button">목동점</button><button type="button">마곡발산점</button><button type="button">청담점</button><button type="button">잠실점</button><button type="button">문래점</button></div>
      <select id="fBr" hidden><option value=""></option><option>목동점</option><option>마곡발산점</option><option>청담점</option><option>잠실점</option><option>문래점</option></select>
      <p class="adr" id="map" hidden><span id="mapA"></span><span><a id="mapNv" target="_blank" rel="noopener">네이버 지도</a><a id="mapKk" target="_blank" rel="noopener">카카오맵</a></span></p>
     </div>
-    <div class="fld full" id="fDateW"><span class="lb" id="fDateL">언제 오시겠어요? <i>*</i> <small>일요일 휴무</small></span>
+    <div class="fld full" id="fDateW"><span class="lb" id="fDateL">체험 희망 날짜를 선택해주세요. <i>*</i> <small>일요일 휴무</small></span>
      <div class="days" id="days" role="group" aria-labelledby="fDateL"></div>
      <select id="fDate" hidden></select>
     </div>
-    <div class="fld full" id="fTimeW" hidden><span class="lb" id="fTimeL">몇 시가 편하세요? <i>*</i></span>
+    <div class="fld full" id="fTimeW" hidden><span class="lb" id="fTimeL">체험 희망 시간을 선택해주세요. <i>*</i></span>
      <div class="tms" id="tms" role="group" aria-labelledby="fTimeL"></div>
      <select id="fTime" hidden></select>
     </div>
@@ -1131,7 +1133,7 @@ function toThanks(branch, when, type){
   function mark(box, v){ [].forEach.call(box.children, function(b){ var on = b.dataset.v === v; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
   dates.forEach(function(d, i){
     var b = document.createElement("button"); b.type = "button"; b.dataset.v = String(i);
-    b.innerHTML = (d.off===0?"오늘":d.off===1?"내일":W[d.getDay()]) + "<b>" + d.getDate() + "</b>";
+    b.innerHTML = (d.off===0?"오늘":d.off===1?"내일":W[d.getDay()]) + "<b>" + (d.getMonth()+1) + "/" + d.getDate() + "</b>";
     b.setAttribute("aria-label", (d.getMonth()+1)+"월 "+d.getDate()+"일 "+W[d.getDay()]+"요일");
     b.disabled = d.off === 0 && new Date().getHours() >= 20;
     b.onclick = function(){ pick(dt, b.dataset.v); };
