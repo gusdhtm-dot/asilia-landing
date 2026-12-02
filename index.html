@@ -499,6 +499,49 @@ footer{padding-bottom:110px}
   @media(max-width:340px){.deal .off{display:none}}
   @media(max-height:600px){.dealbar .btn{padding:13px}.deal p.inc{display:none}.deal .off em{display:none}.dealbar{margin:10px 0 12px}}
 }
+
+/* ===== 첫 화면: 인바디 먼저 ===== */
+/* 고객 라벨 줄은 B안에서 숨김(스크립트가 쓰는 요소라 지우지 않고 감춤) */
+.hero .rot{display:none!important}
+@media(min-width:901px){
+.hero{padding:96px 0 40px}
+.hero .rot{margin-top:16px}
+.hero .kwrap{margin-top:12px;gap:36px}
+.hero .kp{width:100%;max-width:330px}
+.hero .kp.bf{justify-self:end}
+.hero .kpi{flex-direction:row;gap:26px;min-width:0}
+.hero .kx strong{font-size:56px}
+.hero .ks{font-size:13.5px}
+.hero .rs .rr{height:38px}
+.hero .kwrap{margin-top:22px}
+.hero .dealbar{margin-top:34px;padding:18px 30px}
+.hero .deal b{font-size:60px}
+.hero .dealbar .btn{padding:20px 40px}
+}
+.where{margin:16px 0 0;font-size:15px;color:rgba(255,255,255,.75);letter-spacing:-.02em}
+@media(max-width:900px){
+  .hero{padding:66px 0 26px}
+  .hero .rot{margin:16px 0 0;height:32px}
+  .hero .rot span{font-size:13px;padding:5px 12px}
+  .hero .kwrap{margin-top:14px;gap:14px 12px}
+  .hero .kp{border-width:2px}
+  .hero .rs{padding-bottom:5px}
+  .hero .rs .rh{padding:6px 9px 5px;border-bottom-width:2px}
+  .hero .rs .rh b{font-size:13px}
+  .hero .rs .rh span,.hero .rs .rt,.hero .rs .rf,.hero .rs .dt{display:none}
+  .hero .rs .rr{height:26px;margin:0 9px;grid-template-columns:52px 1fr}
+  .hero .rs .rr span{font-size:11.5px}
+  .hero .rs .vl{font-size:12.5px;transform:translate(5px,-50%)}
+  .hero .kp figcaption{padding:4px;font-size:12.5px}
+  .hero .kx .kl{font-size:12.5px;padding:0;border:0;background:none;color:rgba(255,255,255,.75)}
+  .hero .kx strong{font-size:32px;margin-top:2px}
+  .hero .ks{display:none}
+  .hero .dealbar{margin:16px 0 0;gap:12px}
+  .hero .deal p.inc{display:none}
+  .hero .deal b{font-size:40px}
+  .hero .deal .off{padding:5px 7px}
+  .hero .dealbar .btn{padding:16px;font-size:17px}
+}
 </style>
 <script>document.documentElement.className = "js";</script>
 <meta name="format-detection" content="telephone=no">
@@ -510,24 +553,10 @@ footer{padding-bottom:110px}
   <a class="btn cta" href="#book">방문예약</a>
 </div></header>
 
-<!-- 1 첫 화면: 비포애프터 + 3만원 -->
+<!-- 1 첫 화면: 인바디 전후 먼저 → 3만원 (2026-12-02 변경, 이전 사진 버전은 index_이전첫화면_사진버전.html) -->
 <section class="hero">
  <div class="in">
   <h1 class="type"><span id="typed">누워서 받은 관리 1회, 인바디가 달라졌어요</span></h1>
-  <div class="lead2">
-  <div class="two">
-   <figure><img src="img/spelton_lying.jpg" alt="누워서 진동 관리를 받는 모습"><figcaption>누워서 진동 관리</figcaption></figure>
-   <figure><img src="img/hero_photon.jpg" alt="캡슐 안에서 온열 관리를 받는 모습"><figcaption>통 안에서 온열 관리</figcaption></figure>
-  </div>
-  <div class="dealbar">
-   <div class="deal">
-    <p class="dl">첫 방문 체험가</p>
-    <div class="pr"><span class="was"><small>정가</small><s>150,000원</s></span><i class="to"></i><b>30,000<small>원</small></b><span class="off">80%<br>할인<em>12만원↓</em></span></div>
-    <p class="inc">진동 관리 + 원적외선 온열 관리 + 전후 인바디 · 1인 1회</p>
-   </div>
-   <a class="btn" href="#book">첫 방문 3만원 혜택받기 <i class="arrow"></i></a>
-  </div>
-  </div>
   <p class="rot"><span id="rot">청담점 방문 고객의 실제 인바디 기록</span></p>
   <div class="kwrap">
    <figure class="kp bf"><div class="rs" data-k="b"></div><figcaption>관리 전</figcaption></figure>
@@ -538,7 +567,14 @@ footer{padding-bottom:110px}
    </div>
    <figure class="kp af"><div class="rs" data-k="a"></div><figcaption>관리 후</figcaption></figure>
   </div>
-  <p class="ba-note">아실리아 방문 고객 3명의 실제 관리 전후 인바디 측정값을 옮겨 그린 그래프이며, 개인에 따라 결과는 다를 수 있습니다.</p>
+  <div class="dealbar">
+   <div class="deal">
+    <p class="dl">첫 방문 체험가</p>
+    <div class="pr"><span class="was"><small>정가</small><s>150,000원</s></span><i class="to"></i><b>30,000<small>원</small></b><span class="off">80%<br>할인<em>12만원↓</em></span></div>
+    <p class="inc">진동 관리 + 원적외선 온열 관리 + 전후 인바디 · 1인 1회</p>
+   </div>
+   <a class="btn" href="#book">첫 방문 3만원 혜택받기 <i class="arrow"></i></a>
+  </div>
 </div>
 </section>
 
