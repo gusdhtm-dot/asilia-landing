@@ -6,7 +6,8 @@
 <title>아실리아 | 누워서 받는 체지방 관리</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Marcellus&family=DM+Serif+Display&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;800&text=%E2%82%A9%EC%8B%AD%EC%98%A4%EB%A7%8C%EC%9B%90%EA%B6%8C%EC%95%84%EC%8B%A4%EB%A6%AC%EC%9B%B0%EB%8B%88%EC%8A%A4%ED%81%B4%EB%9F%BD%20&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#f8f4ef; --ivory2:#f0e8df; --white:#fffdfb; --ink:#221a16; --sub:#7a6c62; --line:#e6dbd0;
@@ -282,6 +283,51 @@ a{color:inherit}
 .hook p{margin-top:0;margin-bottom:0;font-size:min(7vw,clamp(27px,3.5vw,46px));font-weight:700;letter-spacing:-.045em;line-height:1.3}
 .hook span{white-space:nowrap}
 .hook b{font-size:1.3em;font-weight:900;color:#ffd9de}
+/* 바우처 15만원: 와인 띠 아래로 걸쳐 예약 섹션까지 내려옴 */
+.hook{padding-bottom:0;position:relative;z-index:2}
+.hook .plus{margin-top:6px;font-size:min(5.4vw,clamp(22px,2.7vw,36px));font-weight:700}
+.hook .plus b{font-size:1.25em}
+.vc-wrap{max-width:660px;margin:30px auto -110px;padding:0 20px}
+/* 봉투: 뒷판(열린 덮개) → 상품권 → 앞 주머니 순서로 겹침 */
+.vstage{position:relative;overflow:hidden;padding-bottom:21%}
+.env-back{position:absolute;left:0;right:0;bottom:0;height:42%;background:#4a0f1a}
+.env-back::before{content:"";position:absolute;left:0;right:0;bottom:99%;height:70%;background:#3d0c15;clip-path:polygon(0 100%,50% 0,100% 100%)}
+.env-front{position:absolute;left:0;right:0;bottom:0;height:42%;z-index:3;filter:drop-shadow(0 -1.5px 0 #b4936a) drop-shadow(0 -10px 14px rgba(0,0,0,.25))}
+.env-front div{position:absolute;inset:0;background:linear-gradient(180deg,#5c1422,#4a0f1a);clip-path:polygon(0 0,50% 40%,100% 0,100% 100%,0 100%);display:flex;align-items:flex-end;justify-content:center}
+.env-front span{font-family:"Cormorant Garamond",serif;font-size:clamp(16px,3vw,22px);color:#c9ad85;letter-spacing:.08em;margin-bottom:9%}
+.vc{z-index:2;width:92%;margin:0 auto;transform:translateY(76%);transition:transform 1.3s cubic-bezier(.25,1.25,.4,1) .25s}
+.vc-wrap.on .vc{transform:none}
+.vc{position:relative;overflow:hidden;aspect-ratio:2.1/1;background:radial-gradient(ellipse at 50% 40%,#fffaf2,#f6ecdd 85%);color:var(--wine);border-radius:4px;box-shadow:0 24px 50px -18px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:"Cormorant Garamond",serif}
+.vc::before,.vc::after{content:"";position:absolute;pointer-events:none}
+.vc::before{inset:10px;border:1.5px solid var(--wine)}
+.vc::after{inset:15px;border:1px solid rgba(125,31,46,.45)}
+.vc p{margin:0;line-height:1;position:relative}
+.vc .vb{font-family:Marcellus,serif;font-size:clamp(18px,3.8vw,27px);font-weight:400;letter-spacing:.3em;padding-left:.3em}
+.vc .vw,.vc .vk{display:flex;align-items:center;gap:10px;margin-top:6px;font-family:Marcellus,serif;font-weight:400;font-size:clamp(10px,1.8vw,12.5px);letter-spacing:.4em;color:#8a6a4a}
+.vc .vw::before,.vc .vw::after,.vc .vk::before,.vc .vk::after{content:"";width:clamp(36px,9vw,80px);height:1px;background:#c9ad85}
+.vc .vt{margin-top:clamp(6px,1.6vw,12px);font-family:"DM Serif Display",serif;font-size:clamp(26px,6vw,44px);font-weight:400;letter-spacing:.1em;padding-left:.1em}
+.vc .vd{font-size:11px;color:var(--gold);margin:5px 0 3px}
+.vc .vp{display:flex;align-items:flex-start;gap:.06em;font-family:"DM Serif Display",serif;font-size:clamp(42px,10vw,72px);font-weight:400;letter-spacing:.01em;font-variant-numeric:lining-nums}
+.vc .vp .won{font-family:"Noto Serif KR",serif;font-size:.5em;font-weight:800;align-self:center;margin:.06em .08em 0 0;line-height:1}
+.vc .vk{margin-top:8px;font-family:"Noto Serif KR",serif;font-size:clamp(12.5px,2.3vw,15px);letter-spacing:.3em;color:var(--wine);font-weight:500}
+.vc .vc2{margin-top:clamp(6px,1.4vw,10px);font-family:"Noto Serif KR",serif;font-weight:500;font-size:clamp(10.5px,1.9vw,13px);letter-spacing:.2em;color:#7a5a3c}
+.vc .gk{position:absolute;width:clamp(56px,13vw,96px);fill:rgba(201,173,133,.18);stroke:#c9ad85;stroke-width:1.1}
+.vc .g1{left:22px;top:18px;transform:rotate(-8deg)}
+.vc .g2{right:22px;bottom:16px;transform:rotate(172deg)}
+.vc .cn{position:absolute;width:9px;height:9px;background:var(--gold);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+.vc .c1{left:5px;top:5px}.vc .c2{right:5px;top:5px}.vc .c3{left:5px;bottom:5px}.vc .c4{right:5px;bottom:5px}
+.vc .sheen{position:absolute;top:-20%;bottom:-20%;left:-40%;width:28%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);pointer-events:none}
+.vc-wrap.on .sheen{animation:vsheen 1.2s 1.5s ease-out, vsheen 1.2s 5.5s ease-out}
+@keyframes vsheen{from{left:-40%}to{left:120%}}
+.hook + .book{padding-top:190px}
+@media(max-width:900px){
+  .vc-wrap{margin:22px auto -60px;padding:0 16px}
+  .vc::before{inset:6px}.vc::after{inset:9px}
+  .vc .cn{width:7px;height:7px}
+  .vc .c1{left:2px;top:2px}.vc .c2{right:2px;top:2px}.vc .c3{left:2px;bottom:2px}.vc .c4{right:2px;bottom:2px}
+  .vc .g1{left:12px;top:10px}.vc .g2{right:12px;bottom:8px}
+  .hook + .book{padding-top:120px}
+}
 .book{background:var(--dark);color:#f3ece4;padding:100px 0}
 .book .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}
 .book .h2{color:#fff}
@@ -785,6 +831,26 @@ footer{padding-bottom:110px}
 <!-- 예약 직전 후킹 문구 -->
 <div class="hook">
  <p class="in">지금 방문 예약 시 <span><b>80%</b> 파격 할인 행사!</span></p>
+ <p class="in plus"><span>+ <b>15만원</b> 아실리아 바우처</span> <span>(상품권) 지급!</span></p>
+ <div class="vc-wrap" id="vcWrap">
+  <div class="vstage">
+  <div class="env-back" aria-hidden="true"></div>
+  <div class="vc" role="img" aria-label="아실리아 웰니스 15만원 바우처">
+   <svg class="gk g1" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 58Q14 44 26 34"/><path d="M26 34C14 26 8 14 12 4C22 0 34 0 44 6C40 10 41 14 46 16C50 26 40 34 26 34Z"/><path d="M26 34L14 8M26 34L22 3M26 34L32 3M26 34L41 9M26 34L46 20"/></svg>
+   <svg class="gk g2" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 58Q14 44 26 34"/><path d="M26 34C14 26 8 14 12 4C22 0 34 0 44 6C40 10 41 14 46 16C50 26 40 34 26 34Z"/><path d="M26 34L14 8M26 34L22 3M26 34L32 3M26 34L41 9M26 34L46 20"/></svg>
+   <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
+   <p class="vb">ASILIA</p>
+   <p class="vw">WELLNESS</p>
+   <p class="vt">VOUCHER</p>
+   <p class="vd">✦</p>
+   <p class="vp"><span class="won">₩</span>150,000</p>
+   <p class="vk">십오만원권</p>
+   <p class="vc2">아실리아 웰니스 클럽</p>
+   <i class="sheen"></i>
+  </div>
+  <div class="env-front" aria-hidden="true"><div><span>Asilia</span></div></div>
+  </div>
+ </div>
 </div>
 
 <!-- 8 예약 -->
@@ -1043,6 +1109,14 @@ document.querySelectorAll('a[href="#book"]').forEach(function(a){
   els.forEach(function(e){ io.observe(e); });
   var bo = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ grow(); bo.disconnect(); } },{threshold:.3});
   bo.observe(document.getElementById("bars"));
+})();
+
+// 바우처: 화면 가운데쯤 오면 봉투에서 꺼내짐
+(function(){
+  var w = document.getElementById("vcWrap"); if(!w) return;
+  if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches){ w.classList.add("on"); return; }
+  var io = new IntersectionObserver(function(es){ if(es[0].isIntersecting){ w.classList.add("on"); io.disconnect(); } },{threshold:.6});
+  io.observe(w);
 })();
 
 // 첫 화면: 문구 타이핑 + 사진 등장 + 숫자 카운트업 + 위 라벨 순환
