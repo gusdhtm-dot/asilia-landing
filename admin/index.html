@@ -83,6 +83,8 @@
   .b-방문완료{background:#e5f6ec;color:var(--green)}
   .b-노쇼{background:#fcebea;color:var(--red)}
   .b-취소{background:var(--soft);color:var(--g1)}
+  .b-결제완료{background:var(--green);color:#fff}
+  .b-중복{background:#fff;color:var(--g2);border-color:var(--line);text-decoration:line-through}
   .empty{padding:60px 20px;text-align:center;color:var(--g2)}
   .more{display:block;width:100%;height:46px;border:0;background:#fcfaf8;color:var(--g1);font-weight:700;cursor:pointer}
 
@@ -365,7 +367,7 @@
 <script src="../config.js"></script>
 <script>
 (function(){
-  var STATUSES = ['신규','문자 발송','부재중','예약 확정','방문 완료','노쇼','취소'];
+  var STATUSES = ['신규','문자 발송','부재중','예약 확정','방문 완료','결제 완료','노쇼','취소','중복'];
   var TIMES = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
   var W = ['일','월','화','수','목','금','토'];
   var PAGE = 100;
