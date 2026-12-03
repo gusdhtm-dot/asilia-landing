@@ -184,6 +184,24 @@ a{color:inherit}
 .bar.us i{max-width:none;background:linear-gradient(180deg,#f0a3ad,#c4606f)}
 .names{display:grid;grid-template-columns:1.25fr repeat(6,1fr);gap:18px;text-align:center;font-size:15.5px;color:rgba(255,255,255,.55);padding-top:14px}
 .names .us{color:#fff;font-weight:800;font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1}
+/* 차트: 아실리아 맨 오른쪽 + 등장 애니메이션 */
+.bars,.names{grid-template-columns:repeat(6,1fr) 1.25fr}
+.bar b{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+.bars.go .bar b{opacity:1;transform:none}
+.bar.us i{transition:height .9s cubic-bezier(.34,1.7,.5,1)}
+.bar.us .call{position:relative;opacity:0;transform:translateY(14px) scale(.92);transition:opacity .5s ease,transform .6s cubic-bezier(.34,1.5,.5,1)}
+.bars.now .bar.us .call{opacity:1;transform:none}
+.bar.us .call strong{background:linear-gradient(100deg,#fff 0%,#fff 38%,#ffc9d1 46%,#fff7e6 50%,#ffc9d1 54%,#fff 62%,#fff 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.bars.shine .bar.us .call strong{animation:shim 2.8s ease-in-out infinite}
+@keyframes shim{0%{background-position:100% 0}55%,100%{background-position:0 0}}
+.bar.us .tw{position:absolute;width:14px;height:14px;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);transform:scale(0);pointer-events:none}
+.bar.us .t1{top:-12px;right:-2px}
+.bar.us .t2{top:22px;left:-8px;width:10px;height:10px;background:#ffd3da}
+.bar.us .t3{bottom:-8px;right:10px;width:9px;height:9px}
+.bars.shine .bar.us .tw{animation:twk 1.8s ease-in-out infinite}
+.bars.shine .bar.us .t2{animation-delay:.6s}
+.bars.shine .bar.us .t3{animation-delay:1.1s}
+@keyframes twk{0%,100%{transform:scale(0) rotate(0)}45%{transform:scale(1) rotate(45deg)}70%{transform:scale(.2) rotate(70deg)}}
 .chart .note{margin:22px 0 0;font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.42);text-align:center}
 
 /* 비포애프터 사이사이 */
@@ -296,6 +314,19 @@ a{color:inherit}
 .days button:disabled,.tms button:disabled{opacity:.35;cursor:default;text-decoration:line-through}
 .fld.bad .days button,.fld.bad .tms button{border-color:#b3402f}
 .fld[hidden]{display:none}
+/* 예약 폼: 한 단계씩 */
+.card .st{display:none}
+.card[data-step="1"] .st1,.card[data-step="2"] .st2,.card[data-step="3"] .st3,.card[data-step="4"] .st4{display:block;animation:stIn .35s ease}
+@keyframes stIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.stp{display:flex;justify-content:space-between;align-items:center;margin:0 0 8px;min-height:30px}
+.stp p{margin:0;font-size:14px;color:var(--sub)}
+.stp p b{color:var(--wine);font-size:17px}
+.stp .back{border:0;background:none;font-family:inherit;font-size:14.5px;color:var(--sub);padding:6px 0 6px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.stp .back[hidden]{display:none}
+.stl{height:3px;background:#ece3da;border-radius:3px;margin:0 0 18px;overflow:hidden}
+.stl i{display:block;height:100%;width:25%;background:var(--wine);transition:width .35s ease}
+.pk{margin:-6px 0 16px;font-size:15px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
+.pk:empty{display:none}
 .calm{margin:14px 0 0;font-size:13.5px;line-height:1.65;color:var(--sub);text-align:center}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .g2 .full{grid-column:1/-1}
@@ -454,8 +485,10 @@ footer{padding-bottom:110px}
   .turn .big b{margin-top:8px}
   .chart .top,.offer .in,.book .in{grid-template-columns:1fr;gap:28px}
   .board{padding:24px 10px 18px;margin-top:32px}
-  .bars{height:270px;gap:5px;grid-template-columns:1.5fr repeat(6,1fr)}
-  .names{gap:5px;font-size:11.5px;line-height:1.35;grid-template-columns:1.5fr repeat(6,1fr)}
+  .bars{height:270px;gap:5px;grid-template-columns:repeat(6,1fr) 1.5fr}
+  .names{gap:5px;font-size:11.5px;line-height:1.35;grid-template-columns:repeat(6,1fr) 1.5fr}
+  .bar.us .t1{top:-10px;right:-4px;width:11px;height:11px}
+  .bar.us .t2{left:-5px;width:8px;height:8px}
   .names .us{font-size:18px}
   .bar b{font-size:11px;margin-bottom:6px}
   .bar.us{padding:0 4px;border-radius:10px 10px 0 0}
@@ -610,15 +643,15 @@ footer{padding-bottom:110px}
   </div>
   <div class="board rv">
    <div class="bars" id="bars">
-    <div class="bar us" data-h="5"><p class="call"><span>운동 없이</span><strong>누워서 1시간</strong></p><i></i></div>
     <div class="bar" data-h="26"><b>26시간</b><i></i></div>
     <div class="bar" data-h="31"><b>31시간</b><i></i></div>
     <div class="bar" data-h="33"><b>33시간</b><i></i></div>
     <div class="bar" data-h="51"><b>51시간</b><i></i></div>
     <div class="bar" data-h="60"><b>60시간</b><i></i></div>
     <div class="bar" data-h="72"><b>72시간</b><i></i></div>
+    <div class="bar us" data-h="5"><p class="call"><span>운동 없이</span><strong>누워서 1시간</strong><em class="tw t1"></em><em class="tw t2"></em><em class="tw t3"></em></p><i></i></div>
    </div>
-   <div class="names"><span class="us">Asilia</span><span>조깅</span><span>수영</span><span>실내 자전거</span><span>걷기</span><span>필라테스</span><span>요가</span></div>
+   <div class="names"><span>조깅</span><span>수영</span><span>실내 자전거</span><span>걷기</span><span>필라테스</span><span>요가</span><span class="us">Asilia</span></div>
   </div>
   <p class="note"><b style="display:block;margin-bottom:8px;font-size:1.15em;font-weight:600;color:rgba(255,255,255,.85)">아실리아는 방문 고객 1명의 실제 측정 결과이며, 개인에 따라 다를 수 있습니다.</b>체중 60kg 성인 여성 기준, 체지방 1.4kg ≈ 10,780kcal(1kg당 약 7,700kcal)를 운동별 MET 지수로 환산했습니다.<br>조깅 7.0 · 수영 5.8 · 실내 자전거 5.5 · 걷기 3.5 · 필라테스 3.0 · 요가 2.5<br>아실리아: 1회 관리 전후 인바디 측정 결과(체지방 -1.4kg) 기준입니다.</p>
  </div>
@@ -767,35 +800,38 @@ footer{padding-bottom:110px}
    </ul>
   </div>
 
-  <form class="card" id="card" novalidate>
+  <form class="card" id="card" data-step="1" novalidate>
    <h3 class="fh">첫 방문 체험 신청</h3>
    <p class="fs"><s>150,000원</s> <b>30,000원</b></p>
+   <div class="stp"><p id="stTx"><b id="stN">1</b> / 4</p><button type="button" class="back" id="stBack" hidden>이전</button></div>
+   <div class="stl"><i id="stLine"></i></div>
+   <p class="pk" id="pk"></p>
    <div class="g2">
-    <div class="fld full" id="fBrW"><span class="lb" id="fBrL">3만원 체험을 받으실 지점을 선택해주세요. <i>*</i></span>
+    <div class="fld full st st1" id="fBrW"><span class="lb" id="fBrL">3만원 체험을 받으실 지점을 선택해주세요. <i>*</i></span>
      <div class="brs" id="brs" role="group" aria-labelledby="fBrL"><button type="button">목동점</button><button type="button">마곡발산점</button><button type="button">청담점</button><button type="button">잠실점</button><button type="button">문래점</button></div>
      <select id="fBr" hidden><option value=""></option><option>목동점</option><option>마곡발산점</option><option>청담점</option><option>잠실점</option><option>문래점</option></select>
      <p class="adr" id="map" hidden><span id="mapA"></span><span><a id="mapNv" target="_blank" rel="noopener">네이버 지도</a><a id="mapKk" target="_blank" rel="noopener">카카오맵</a></span></p>
     </div>
-    <div class="fld full" id="fDateW"><span class="lb" id="fDateL">체험 희망 날짜를 선택해주세요. <i>*</i> <small>일요일 휴무</small></span>
+    <div class="fld full st st2" id="fDateW"><span class="lb" id="fDateL">체험 희망 날짜를 선택해주세요. <i>*</i> <small>일요일 휴무</small></span>
      <div class="days" id="days" role="group" aria-labelledby="fDateL"></div>
      <select id="fDate" hidden></select>
     </div>
-    <div class="fld full" id="fTimeW" hidden><span class="lb" id="fTimeL">체험 희망 시간을 선택해주세요. <i>*</i></span>
+    <div class="fld full st st3" id="fTimeW"><span class="lb" id="fTimeL">체험 희망 시간을 선택해주세요. <i>*</i></span>
      <div class="tms" id="tms" role="group" aria-labelledby="fTimeL"></div>
      <select id="fTime" hidden></select>
     </div>
-    <div class="fld" id="nmW"><label for="nm">이름 <i>*</i></label><input id="nm" autocomplete="name" placeholder="이름"></div>
-    <div class="fld" id="phW"><label for="ph">휴대폰 번호 <i>*</i></label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></div>
+    <div class="fld st st4" id="nmW"><label for="nm">이름 <i>*</i></label><input id="nm" autocomplete="name" placeholder="이름"></div>
+    <div class="fld st st4" id="phW"><label for="ph">휴대폰 번호 <i>*</i></label><input id="ph" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13"></div>
    </div>
-   <div class="agree">
-    <label><input type="checkbox" id="aAll"> <b>전체 동의</b></label>
-    <label><input type="checkbox" id="a1" class="ag"> <span>[필수] 개인정보 수집·이용 동의 <a href="#" class="pv-open">보기</a></span></label>
-    <label><input type="checkbox" id="a2" class="ag"> <span>[필수] 예약 안내 문자 수신 동의</span></label>
+   <div class="agree st st4">
+    <label><input type="checkbox" id="aAll" checked> <b>전체 동의</b></label>
+    <label><input type="checkbox" id="a1" class="ag" checked> <span>[필수] 개인정보 수집·이용 동의 <a href="#" class="pv-open">보기</a></span></label>
+    <label><input type="checkbox" id="a2" class="ag" checked> <span>[필수] 예약 안내 문자 수신 동의</span></label>
    </div>
-   <p class="sum" id="sum"></p>
    <p class="err" id="err"></p>
-   <button class="btn go" type="submit" id="submit">첫 방문 3만원 예약 신청</button>
-   <p class="calm">신청하시면 매니저가 전화로 예약을 확정해 드려요<br>방문 전날까지 변경·취소 무료<br>체험만 받고 가셔도 괜찮아요</p>
+   <button class="btn go st st4" type="submit" id="submit">첫 방문 3만원 예약 신청</button>
+   <p class="sum" id="sum" hidden></p>
+   <p class="calm st st4">신청하시면 매니저가 전화로 예약을 확정해 드려요<br>방문 전날까지 변경·취소 무료<br>체험만 받고 가셔도 괜찮아요</p>
   </form>
  </div>
 </section>
@@ -864,7 +900,7 @@ footer{padding-bottom:110px}
   <select id="qBr" class="empty" aria-label="지점"><option value="">지점 선택</option><option>목동점</option><option>마곡발산점</option><option>청담점</option><option>잠실점</option><option>문래점</option></select>
   <input id="qNm" autocomplete="name" placeholder="이름" aria-label="이름">
   <input id="qPh" type="tel" inputmode="numeric" autocomplete="tel" placeholder="연락처" maxlength="13" aria-label="연락처">
-  <label class="qag"><input type="checkbox" id="qAg"> 개인정보 수집·문자 수신 동의 <a href="#" class="pv-open">보기</a></label>
+  <label class="qag"><input type="checkbox" id="qAg" checked>개인정보 수집·문자 수신 동의 <a href="#" class="pv-open">보기</a></label>
   <button class="btn go" type="button" id="qGo">첫 방문 혜택받기</button>
  </div>
 </div>
@@ -984,7 +1020,24 @@ document.querySelectorAll('a[href="#book"]').forEach(function(a){
 // 등장 효과 + 차트 막대
 (function(){
   var els = document.querySelectorAll(".rv"), bars = document.querySelectorAll(".bar");
-  function grow(){ bars.forEach(function(b){ b.querySelector("i").style.height = (b.dataset.h/72*80)+"%"; }); }
+  // 운동 막대가 차례로 올라온 뒤, 마지막에 아실리아가 찔끔 올라오고 '누워서 1시간'이 반짝
+  function grow(){
+    var box = document.getElementById("bars"), k = 0, last = 0;
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){
+      bars.forEach(function(b){ var i = b.querySelector("i"); i.style.transition = "none"; i.style.height = (b.dataset.h/72*80)+"%"; });
+      box.classList.add("go","now","shine"); return;
+    }
+    bars.forEach(function(b){
+      var i = b.querySelector("i"), lb = b.querySelector("b"), us = b.classList.contains("us");
+      var d = us ? 6*.16 + .9 : k++*.16;
+      i.style.transitionDelay = d+"s"; if(lb) lb.style.transitionDelay = (d+.55)+"s";
+      i.style.height = (b.dataset.h/72*80)+"%";
+      if(us) last = d;
+    });
+    box.classList.add("go");
+    setTimeout(function(){ box.classList.add("now"); }, (last+.5)*1000);
+    setTimeout(function(){ box.classList.add("shine"); }, (last+1.1)*1000);
+  }
   if(!("IntersectionObserver" in window)){ els.forEach(function(e){ e.classList.add("on"); }); grow(); return; }
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("on"); io.unobserve(e.target); } }); },{threshold:.12});
   els.forEach(function(e){ io.observe(e); });
@@ -1185,7 +1238,7 @@ function toThanks(branch, when, type){
     });
     mark(tms, tm.value);
   }
-  dt.addEventListener("change", function(){ fillTimes(); mark(days, dt.value); document.getElementById("fTimeW").hidden = !dt.value; drawTimes(); });
+  dt.addEventListener("change", function(){ fillTimes(); mark(days, dt.value); drawTimes(); });
   tm.addEventListener("change", function(){ mark(tms, tm.value); });
 
   // 지점 버튼 → 숨은 선택칸에 반영 + 주소·지도 링크
@@ -1218,6 +1271,29 @@ function toThanks(branch, when, type){
   }
   form.addEventListener("change", summary);
 
+  // 한 단계씩: 지점 → 날짜 → 시간 → 이름·번호. 고르면 바로 다음으로
+  var step = 1, stN = document.getElementById("stN"), stLine = document.getElementById("stLine"), back = document.getElementById("stBack"), pk = document.getElementById("pk");
+  function picked(){
+    var a = [];
+    if(br.value) a.push(br.value);
+    if(dt.value){ var d = dates[+dt.value]; a.push((d.getMonth()+1)+"월 "+d.getDate()+"일("+W[d.getDay()]+")"); }
+    if(tm.value && step > 3) a.push(tm.value);
+    pk.textContent = step > 1 ? a.join(" · ") : "";
+  }
+  function go(n){
+    step = n; form.dataset.step = n; stN.textContent = n; stLine.style.width = (n*25)+"%"; back.hidden = n === 1; err.textContent = "";
+    picked();
+    var r = form.getBoundingClientRect();
+    if(r.top < 0) window.scrollBy({ top: r.top - 12, behavior: "smooth" });
+  }
+  back.onclick = function(){ if(step > 1) go(step-1); };
+  var nextT;
+  function next(n){ clearTimeout(nextT); nextT = setTimeout(function(){ go(n); }, 260); }
+  br.addEventListener("change", function(){ if(br.value && step === 1) next(2); });
+  dt.addEventListener("change", function(){ if(dt.value && step === 2) next(3); });
+  tm.addEventListener("change", function(){ if(tm.value && step === 3) next(4); });
+  if(br.value) go(2);
+
   function bad(id, msg){ document.getElementById(id).classList.add("bad"); err.textContent = msg; return false; }
   form.addEventListener("input", function(e){ var w = e.target.closest(".fld"); if(w) w.classList.remove("bad"); });
   form.addEventListener("change", function(e){ var w = e.target.closest(".fld"); if(w) w.classList.remove("bad"); });
@@ -1228,9 +1304,9 @@ function toThanks(branch, when, type){
     if(sending) return;
     form.querySelectorAll(".bad").forEach(function(x){ x.classList.remove("bad"); });
     var num = ph.value.replace(/\D/g,"");
-    if(!br.value) return bad("fBrW","방문 지점을 선택해 주세요");
-    if(!dt.value) return bad("fDateW","방문 날짜를 선택해 주세요");
-    if(!tm.value || tm.selectedOptions[0].disabled) return bad("fTimeW","방문 시간을 선택해 주세요");
+    if(!br.value){ go(1); return bad("fBrW","방문 지점을 선택해 주세요"); }
+    if(!dt.value){ go(2); return bad("fDateW","방문 날짜를 선택해 주세요"); }
+    if(!tm.value || tm.selectedOptions[0].disabled){ go(3); return bad("fTimeW","방문 시간을 선택해 주세요"); }
     if(!nm.value.trim()) return bad("nmW","이름을 입력해 주세요");
     if(!/^01\d{8,9}$/.test(num)) return bad("phW","휴대폰 번호를 확인해 주세요");
     if(!document.getElementById("a1").checked || !document.getElementById("a2").checked){ err.textContent = "필수 동의에 체크해 주세요"; return; }
