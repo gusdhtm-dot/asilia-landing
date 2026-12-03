@@ -320,6 +320,33 @@ a{color:inherit}
 .vc-wrap.on .sheen{animation:vsheen 1.2s 1.5s ease-out, vsheen 1.2s 5.5s ease-out}
 @keyframes vsheen{from{left:-40%}to{left:120%}}
 .hook + .book{padding-top:190px}
+/* 그래프 밑 작은 혜택 블록 (봉투 없이 상품권만) */
+.midgift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center;margin:56px 0 0;padding-top:52px;border-top:1px solid rgba(255,255,255,.14)}
+.mg-v{container-type:inline-size;max-width:440px;justify-self:end;width:100%}
+.vc.sm{width:100%;margin:0;transform:none;transition:none;aspect-ratio:1.9/1}
+.vc.sm::before{inset:6px}.vc.sm::after{inset:9px}
+.vc.sm .vb{font-size:6cqw}.vc.sm .vw{font-size:2.5cqw;margin-top:1cqw}
+.vc.sm .vt{font-size:9cqw;margin-top:1.6cqw}.vc.sm .vd{font-size:2.4cqw;margin:.8cqw 0 .4cqw}
+.vc.sm .vp{font-size:13cqw}.vc.sm .vk{font-size:3.2cqw;margin-top:1.4cqw}.vc.sm .vc2{font-size:2.7cqw;margin-top:1.2cqw}
+.vc.sm .vw::before,.vc.sm .vw::after,.vc.sm .vk::before,.vc.sm .vk::after{width:12cqw}
+.vc.sm .gk{width:15cqw}.vc.sm .g1{left:4cqw;top:4cqw}.vc.sm .g2{right:4cqw;bottom:4cqw}
+.vc.sm .cn{width:7px;height:7px}.vc.sm .c1{left:2px;top:2px}.vc.sm .c2{right:2px;top:2px}.vc.sm .c3{left:2px;bottom:2px}.vc.sm .c4{right:2px;bottom:2px}
+.midgift.on .vc.sm .sheen{animation:vsheen 1.2s .6s ease-out}
+.mg-t p{margin:0}
+.mg-k{font-size:16px;color:#f3c1c8;font-weight:600}
+.mg-h{margin-top:6px!important;font-size:34px;font-weight:800;line-height:1.3;letter-spacing:-.045em;color:#fff}
+.mg-h b{color:#ffd9de}
+.mg-s{margin-top:12px!important;font-size:15px;color:rgba(255,255,255,.6)}
+.mg-s s{opacity:.7}
+.mg-go{margin-top:22px;padding:17px 34px;font-size:17px;background:#fff;color:var(--wine)}
+.mg-go:hover{background:#ffe9ec}
+@media(max-width:900px){
+  .midgift{grid-template-columns:1fr;gap:22px;margin-top:40px;padding-top:38px;text-align:center}
+  .mg-v{justify-self:center;max-width:340px}
+  .mg-h{font-size:26px}
+  .mg-s{font-size:14px}
+  .mg-go{width:100%;margin-top:18px}
+}
 @media(max-width:900px){
   .vc-wrap{margin:22px auto -60px;padding:0 16px}
   .vc::before{inset:6px}.vc::after{inset:9px}
@@ -700,6 +727,23 @@ footer{padding-bottom:110px}
    <div class="names"><span class="us">Asilia</span><span>조깅</span><span>수영</span><span>실내 자전거</span><span>걷기</span><span>필라테스</span><span>요가</span></div>
   </div>
   <p class="note"><b style="display:block;margin-bottom:8px;font-size:1.15em;font-weight:600;color:rgba(255,255,255,.85)">아실리아는 방문 고객 1명의 실제 측정 결과이며, 개인에 따라 다를 수 있습니다.</b>체중 60kg 성인 여성 기준, 체지방 1.4kg ≈ 10,780kcal(1kg당 약 7,700kcal)를 운동별 MET 지수로 환산했습니다.<br>조깅 7.0 · 수영 5.8 · 실내 자전거 5.5 · 걷기 3.5 · 필라테스 3.0 · 요가 2.5<br>아실리아: 1회 관리 전후 인바디 측정 결과(체지방 -1.4kg) 기준입니다.</p>
+  <!-- 중간 혜택: 작은 바우처 + 버튼 -->
+  <div class="midgift rv">
+   <div class="mg-v"><div class="vc sm" role="img" aria-label="아실리아 웰니스 15만원 바우처">
+    <svg class="gk g1" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 58Q14 44 26 34"/><path d="M26 34C14 26 8 14 12 4C22 0 34 0 44 6C40 10 41 14 46 16C50 26 40 34 26 34Z"/><path d="M26 34L14 8M26 34L22 3M26 34L32 3M26 34L41 9M26 34L46 20"/></svg>
+    <svg class="gk g2" viewBox="0 0 60 60" aria-hidden="true"><path d="M4 58Q14 44 26 34"/><path d="M26 34C14 26 8 14 12 4C22 0 34 0 44 6C40 10 41 14 46 16C50 26 40 34 26 34Z"/><path d="M26 34L14 8M26 34L22 3M26 34L32 3M26 34L41 9M26 34L46 20"/></svg>
+    <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
+    <p class="vb">ASILIA</p><p class="vw">WELLNESS</p><p class="vt">VOUCHER</p><p class="vd">✦</p>
+    <p class="vp"><span class="won">₩</span>150,000</p><p class="vk">십오만원권</p><p class="vc2">아실리아 웰니스 클럽</p>
+    <i class="sheen"></i>
+   </div></div>
+   <div class="mg-t">
+    <p class="mg-k">지금 방문 예약 시</p>
+    <p class="mg-h"><b>80%</b> 파격 할인 행사!<br>+ <b>15만원</b> 아실리아 상품권 지급!</p>
+    <p class="mg-s">첫 방문 체험 <s>150,000원</s> 30,000원</p>
+    <a href="#book" class="btn mg-go">첫 방문 혜택받기</a>
+   </div>
+  </div>
  </div>
 </section>
 
