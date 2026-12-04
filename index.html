@@ -1321,7 +1321,7 @@ function toThanks(branch, when, type){
     dt.insertAdjacentHTML("beforeend", '<option value="'+dates.length+'">'+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+W[d.getDay()]+")"+'</option>');
     dates.push(d);
   }
-  var G = [["오전",["10:00","11:00"]],["점심 (직장인 많이 선택)",["12:00","13:00"]],["오후",["14:00","15:00","16:00","17:00"]],["저녁",["18:00","19:00","20:00"]]];
+  var G = [["오전",["09:00","10:00","11:00"]],["점심 (직장인 많이 선택)",["12:00","13:00"]],["오후",["14:00","15:00","16:00","17:00"]],["저녁",["18:00","19:00","20:00"]]];
   function fillTimes(){
     var keep = tm.value, isToday = dt.value !== "" && dates[+dt.value].off === 0, nowH = new Date().getHours();
     tm.innerHTML = '<option value="">시간 선택</option>' + G.map(function(g){
